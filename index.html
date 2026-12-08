@@ -14777,7 +14777,7 @@
                     </ul>
                 </div>
 
-                <h4 class="recente">Direito Administrativo</h4>
+                <h4>Direito Administrativo</h4>
                 <div class="content-block">
                     <p><strong><span style="color: var(--cor-acento);">1. Regime Jurídico, Fontes e
                                 LINDB</span></strong></p>
@@ -16878,7 +16878,7 @@
                             Certo</li>
                     </ul>
                 </div>
-                <h4>Raciocínio Lógico</h4>
+                <h4 class="recente">Raciocínio Lógico</h4>
                 <div class="content-block">
                     <p><strong><span style="color: var(--cor-acento);">1. Lógica Sentencial e
                                 Proposições</span></strong></p>
@@ -16997,6 +16997,217 @@
                                 style="color: aqua;">Explicação:</span> A equivalência do “Se...,então” pode ser
                             reescrita: #CONTRAPOSITIVA (inverto as proposições, nego ambos, mantenho o conectivo)
                         </li>
+                    </ul>
+                </div>
+                <div class="content-block">
+                    <p><strong><span style="color: var(--cor-acento);">2. Operações com Conjuntos (Diagramas de
+                                Venn)</span></strong></p>
+                    <p><strong>Notação, Relações e Conjunto das Partes - Base Teórica</strong></p>
+                    <ul class="estudos-lista">
+                        <li><span class="marcatexto">Pertinência &isin;, &notin;:</span> usada exclusivamente entre
+                            elemento e conjunto (ex.: 2 &isin; A)</li>
+                        <li><span class="marcatexto">Inclusão &sub;, &nsub;, &sup;:</span> usada exclusivamente entre
+                            conjunto e conjunto (ex.: {2} &sub; A)
+                            <ul class="estudos-lista">
+                                <li>Pegadinha clássica: o conjunto vazio &empty; é subconjunto de qualquer conjunto
+                                    (&empty; &sub; A)</li>
+                            </ul>
+                        </li>
+                        <li><span class="marcatexto">Conjuntos das Partes P(A):</span> é o conjunto formado por todos os
+                            subconjuntos possíveis de A
+                            <ul class="estudos-lista">
+                                <li><span class="marcatexto">Fórmula do número de subconjuntos:</span> se A tem n
+                                    elemento, o total de subconjuntos é 2<sup>n</sup></li>
+                                <li>Pegadinha: se a questão pedir o número de subconjuntos próprios (exclui o próprio
+                                    conjunto A) ou não vazios (exclui o &empty;), a fórmula vira 2<sup>n</sup> - 1</li>
+                            </ul>
+                        </li>
+                        <li><span class="marcatexto">Conjuntos Disjuntos:</span> conjuntos que não têm nenhum elemento
+                            em comum (A &cap; B = 0)</li>
+                    </ul>
+                    <p><strong>Operações com Conjuntos e Áreas Hachuradas</strong></p>
+                    <ul class="estudos-lista">
+                        <li>Representação em diagrama pintado e associar qual expressão matemática representa aquela
+                            área:</li>
+                    </ul>
+                    <table class="tabela">
+                        <tr class="tabelahead">
+                            <th class="linhahead">Operação</th>
+                            <th class="linhahead">Símbolo</th>
+                            <th class="linhahead">Leitura na prova</th>
+                            <th class="linhahead">O que significa</th>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">União</td>
+                            <td class="linhadados">A &cup; B</td>
+                            <td class="linhadados">"A ou B", "pelo menos um"</td>
+                            <td class="linhadados">Juntar todos os elementos de A e de B (sem repetir os comuns)</td>
+                        </tr>
+                        <tr class="linhadados">
+                            <td class="linhadados">Interseção</td>
+                            <td class="linhadados">A &cap; B</td>
+                            <td class="linhadados">"A e B", "ambos"</td>
+                            <td class="linhadados">Apenas os elementos que estão nos dois conjuntos ao mesmo tempo</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Diferença</td>
+                            <td class="linhadados">A &minus; B</td>
+                            <td class="linhadados">"Somente A", "A, mas não B"</td>
+                            <td class="linhadados">Elementos que estão em A e não estão em B (atenção: A &minus; B &ne;
+                                B &minus; A</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Complementar</td>
+                            <td class="linhadados">A<sup>c</sup> ou A&#773;</td>
+                            <td class="linhadados">"Não A"</td>
+                            <td class="linhadados">Tudo o que está no Universo (U), mas fora de A (equivale a U &minus;
+                                A)</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Diferença Simétrica</td>
+                            <td class="linhadados">A &Delta; B</td>
+                            <td class="linhadados">"Ou A ou B" (exclusivo)</td>
+                            <td class="linhadados">Elementos que estão em apenas um dos conjuntos (A &minus; B) &cup; (B
+                                &minus; A) ou (A &cup; B) &minus; (A &cap; B)</td>
+                        </tr>
+                    </table>
+                    <p><strong>Leis de Morgan nos Conjuntos (útil para simplificar expressões)</strong></p>
+                    <ul class="estudos-lista">
+                        <li><span style="font-weight: 700;">(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap;
+                                B<sup>c</sup></span></li>
+                        <li><span style="font-weight: 700;">(A &cap; B)<sup>c</sup> = A<sup>c</sup> &cup;
+                                B<sup>c</sup></span></li>
+                        <li>As Leis de Morgan são simplesmente a regra de como negar (pegar o complementar <sup>c</sup>)
+                            de uma União ou de uma Interseção</li>
+                        <li><span style="font-weight: 700;">Regra para não esquecer: o <sup>c</sup> (que significa
+                                "NÃO") entre nos parênteses, vai para cima de cada letra e INVERTE o sinal do meio
+                                (&cup; vira &cap;, e &cap; vira &cup;)</span></li>
+                        <li>Exemplo: grupo de pessoas onde - A = quem gosta de café e B = quem gosta de chá</li>
+                        <li><span class="marcatexto">Primeira Lei: (A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap;
+                                B<sup>c</sup></span>
+                            <ul class="estudos-lista">
+                                <li>Lado esquerdo - (A &cup; B)<sup>c</sup>:
+                                    <ul class="estudos-lista">
+                                        <li>A &cup; B é quem gosta de café OU chá (pelo menos um dos dois)</li>
+                                        <li>O <sup>c</sup> do lado de fora nega tudo: é quem NÃO gosta de nenhum dos
+                                            dois</li>
+                                    </ul>
+                                </li>
+                                <li>Lado direito - A<sup>c</sup> &cap; B<sup>c</sup>:
+                                    <ul class="estudos-lista">
+                                        <li>Quem não gosta de nenhum dos dois é exatamente quem NÃO gosta de café
+                                            (A<sup>c</sup>) E NÃO gosta de chá (N<sup>c</sup>)</li>
+                                    </ul>
+                                </li>
+                                <li><span style="font-weight: 700;">Resumo: <span class="marcatexto">Negar o OU (&cup;)
+                                            vira E (&cap;)</span></li>
+
+                            </ul>
+                        </li>
+                        <li><span class="marcatexto">Segunda Lei: (A &cap; B)<sup>c</sup> = A<sup>c</sup> &cup;
+                                B<sup>c</sup>:</span>
+                            <ul class="estudos-lista">
+                                <li>Lado esquerdo - (A &cap; B)<sup>c</sup>:
+                                    <ul class="estudos-lista">
+                                        <li>A &cap; B é quem gosta de café E chá (os dois ao mesmo tempo)</li>
+                                        <li>O <sup>c</sup> do lado de fora NEGA isso: é quem NÃO gosta dos dois ao mesmo
+                                            tempo</li>
+                                    </ul>
+                                </li>
+                                <li>Lado direito - A<sup>c</sup> &cup; B<sup>c</sup>:
+                                    <ul class="estudos-lista">
+                                        <li>Para uma pessoa NÃO gostar dos dois ao mesmo tempo, basta que ela NÃO goste
+                                            de café (A<sup>c</sup>) OU NÃO goste de chá (B<sup>c</sup>) (ou não goste de
+                                            nenhum dos dois)</li>
+                                    </ul>
+                                </li>
+                                <li><span style="font-weight: 700;">Resumo:</span> <span class="marcatexto">Negar o E
+                                        (&cap;) vira OU (&cup;)</span></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Diagramas de Venn: 2 e 3 Conjuntos</strong></p>
+                    <ul class="estudos-lista">
+                        <li>Em questões de problemas de com textos longos como "pessoas que gostam de produtos A, B e
+                            C", nunca somar os valores direto - <span class="marcatexto">usar o método de preenchimento
+                                e/ou fórmula de Inclusão-Exclusão</span></li>
+                        <li><span class="marcatexto">Método de Preenchimento (de dentro para fora):</span>
+                            <ul class="estudos-lista">
+                                <li>1. Começar sempre pela <span style="font-weight: 700;">interseção central</span>
+                                    (quem está nos 3 conjuntos: A &cap; B &cap; C) - se a questão não der esse valor,
+                                    chamar de <var>x</var></li>
+                                <li>2. Preencher as interseções de 2 em 2 <span style="font-weight: 700;">subtraindo o
+                                        centro</span> (ex.: se A &cap; B = 20 e o centro é 5, colocar 15 na região
+                                    exclusiva de A e B)</li>
+                                <li>3. Preencher as regiões exclusivas ("somente A") <span
+                                        style="font-weight: 700;">subtraindo tudo o que já está dentro da bola de
+                                        A</span></li>
+                                <li>4. <span style="font-weight: 700;">Não esquecer do "Nenhum":</span> sempre desenhar
+                                    o triângulo do Universo (U) em volta das bolas e colocar do lado de fora quem não
+                                    pertence a nenhum dos conjuntos</li>
+                            </ul>
+                        </li>
+                        <li><span class="marcatexto">Fórmulas do Princípio ds Inclusão-Exclusão:</span>
+                            <ul class="estudos-lista">
+                                <li><span style="font-weight: 700;">2 Conjuntos: <var>n</var>(A &cup; B) =
+                                        <var>n</var>(A) + <var>n</var>(B) &minus; <var>n</var>(A &cap; B)</span></li>
+                                <li><span style="font-weight: 700;">3 Conjuntos: <var>n</var>(A &cup; B &cup; C) =
+                                        <var>n</var>(A) + <var>n</var>(B) + <var>n</var>(C) &minus; <var>n</var>(A &cap;
+                                        B) &minus; <var>n(A &cap; C) &minus; <var>n</var>(B &cap; C) + <var>n</var>(A
+                                            &cap; B &cap; C)</span></li>
+                            </ul>
+                        </li>
+                        <li><i>Pegadinha de Interpretação:</i>
+                            <ul class="estudos-lista">
+                                <li>"30 pessoas gostam de A e B " &rarr; inclui quem gosta dos 3 (precisa subtrair o
+                                    centro)</li>
+                                <li>"30 pessoas gostam apenas / somente de A e B" &rarr; não subtrai nada, o valor já
+                                    vai direto para aquela faixa exclusiva</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Problemas de Máximo e Mínimo na Interseção</strong></p>
+                    <ul class="estudos-lista">
+                        <li>Quando a questão dá o total do Universo (U), o tamanho de A e o tamanho de B, mas não dá a
+                            interseção, e pergunta qual o maior ou menor valor possível para A &cap; B:
+                            <ul class="estudos-lista">
+                                <li><span class="marcatexto">Interseção MÁXIMA:</span> acontece quando o conjunto menor
+                                    está totalmente dentro do conjunto maior
+                                    <ul class="estudos-lista">
+                                        <li><span class="marcatexto">Resultado:</span> <span style="font-weight: 700;">é
+                                                igual ao tamanho do menor conjunto</span></li>
+                                    </ul>
+                                </li>
+                                <li><span class="marcatexto">Interseção MÍNIMA:</span> acontece quando se "afasta" os
+                                    dois conjuntos ao máximo dentro do Universo (deixando "nenhum" igual a zero)
+                                    <ul class="estudos-lista">
+                                        <li><span class="marcatexto">Fórmula rápida:</span> <span
+                                                style="font-weight: 700;"><var>n</var></span>(A) + <var>n</var>(B)
+                                            &minus; Total(U)</li>
+                                        <li><span style="font-weight: 700;">Se o resultado der zero ou negativo, a
+                                                interseção mínima é 0</span></li>
+                                    </ul>
+                                </li>
+                                <li><i>Exemplo rápido: em uma sala de 100 pessoas, 70 falam inglês e 60 falam
+                                        espanhol</i>
+                                    <ul class="estudos-lista">
+                                        <li><i>Máximo que falam ambos: 60 (o menor conjunto)</i></li>
+                                        <li><i>Mínimo que falam ambos: 70 + 60 &minus; 100 = 30</i></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Diagramas Lógicos</strong></p>
+                    <ul class="estudos-lista">
+                        <li><span class="marcatexto">"Todo A é B":</span> bola de A dentro da bola de B (A &sub; B) -
+                            atenção: não significa que Todo B é A</li>
+                        <li><span class="marcatexto">"Nenhum A é B":</span> bolas totalmente separadas (disjuntas, A
+                            &cap; B = &empty;)</li>
+                        <li><span class="marcatexto">"Algum A é B":</span> existe pelo menos um elemento na interseção
+                            (A &cap; B &ne; &empty;)</li>
+                        <li><span class="marcatexto">"Algum A não é B":</span> existe pelo menos um elemento em que A
+                            está fora de B (A &minus; B &ne; &empty;)</li>
                     </ul>
                 </div>
                 <h4>Língua Portuguesa</h4>
