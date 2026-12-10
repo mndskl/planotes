@@ -16878,7 +16878,7 @@
                             Certo</li>
                     </ul>
                 </div>
-                <h4 class="recente">Raciocínio Lógico</h4>
+                <h4>Raciocínio Lógico</h4>
                 <div class="content-block">
                     <p><strong><span style="color: var(--cor-acento);">1. Lógica Sentencial e
                                 Proposições</span></strong></p>
@@ -17301,7 +17301,7 @@
                             ou não de hífen. - Errado</li>
                     </ul>
                 </div>
-                <h4>Informática</h4>
+                <h4 class="recente">Informática</h4>
                 <div class="content-block">
                     <p><strong><span style="color: var(--cor-acento);">1. Internet e Ferramentas:
                                 Browsers</span></strong></p>
@@ -17526,6 +17526,168 @@
 
                     </ul>
 
+                </div>
+                <div class="content-block">
+                    <p><strong><span style="color: var(--cor-acento);">3. Proteção e Segurança - Malwares e
+                                Criptografia</span></strong></p>
+                    <p><strong>Princípios da Segurança da Informação</strong></p>
+                    <ul class="estudos-lista">
+                        <li>Saber qual princípio cada ferramenta protege (DICA + Não Repúdio)</li>
+                        <li><span class="marcatexto">Disponibilidade:</span> garante que a informação e os sistemas
+                            estejam acessíveis sempre que autorizados precisarem - ameaçada por ataques DoS/DDoS e
+                            Ransomware; protegida por Backup e redundância</li>
+                        <li><span class="marcatexto">Integridade:</span> garante que a informação não foi alterada
+                            indevidamente no caminho - protegida por função Hash e Assinatura Digital</li>
+                        <li><span class="marcatexto">Confidencialidade (Sigilo):</span> garante que apenas pessoas
+                            autorizadas leiam a informação - protegida por Criptografia</li>
+                        <li><span class="marcatexto">Autenticidade:</span> garante a identidade de quem enviou/criou a
+                            informação - protegida por Assinatura Digital, biometria, senha</li>
+                        <li><span class="marcatexto">Não Repúdio (Irretratabilidade):</span> impede que o autor negue
+                            que enviou ou assinou a mensagem - garantido pela Assinatura Digital usando a chave privada
+                            do remetente</li>
+                    </ul>
+                    <p><strong>Malwares (pragas virtuais)</strong></p>
+                    <ul class="estudos-lista">
+                        <li>Forma de propagação e objetivo de cada praga</li>
+                    </ul>
+                    <table class="tabela">
+                        <tr class="tabelahead">
+                            <th class="linhahead">Malware</th>
+                            <th class="linhahead">Característica Principal</th>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Vírus</td>
+                            <td class="linhadados">Precisa de um arquivo hospedeiro e da ação do usuário para se
+                                propagar - tipos: vírus de Boot, de Macro (Excel/Word)</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Worm (verme)</td>
+                            <td class="linhadados">NÃO precisa de arquivo hospedeiro nem de ação humana - propaga-se
+                                automaticamente pela rede, explorando vulnerabilidades, consumindo banda e deixando a
+                                rede lenta</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Trojan (Cavalo de Troia)</td>
+                            <td class="linhadados">Disfarça-se de programa legitimo ("presente") para enganar o usuário
+                                - NÃO se autorreplica sozinho - costuma abrir portas (backdoor) para invasores</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Spyware</td>
+                            <td class="linhadados">Monitora atividades do usuário e envia dados a terceiros - espécies:
+                                Keylogger (captura teclas digitadas), Screenlogger (captura tela/cliques do mouse) -
+                                burla teclados virtuais e Adware (anúncios indesejados)</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Ransomware</td>
+                            <td class="linhadados">Sequestra e criptografa os arquivos da vítima e exige resgate
+                                (geralmente em criptomoedas) - Ransomware Locker bloqueia o acesso ao equipamento;
+                                Crypto criptografa os dados</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Rootkit</td>
+                            <td class="linhadados">Conjunto de programas cujo objetivo principal é esconder e assegurar
+                                a presença de um invasor ou de outros malwares no sistema, camuflando-se até do vírus e
+                                do gerenciador de tarefas</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Backdoor</td>
+                            <td class="linhadados">"Porta dos fundos" deixada no sistema que permite o retorno do
+                                invasor sem precisar passar pela autenticação normal</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Bot / Botnet</td>
+                            <td class="linhadados">Programa que permite ao invasor controlar o computador remotamente
+                                (computador zumbi)</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Hijacker</td>
+                            <td class="linhadados">Sequestra o navegador, alterando a página inicial, o buscador padrão
+                                e instalando barras de ferramentas sem permissão</td>
+                        </tr>
+                    </table>
+                    <p><strong>Principais Ataques e Golpes</strong></p>
+                    <ul class="estudos-lista">
+                        <li><span class="marcatexto">Phishing (pescaria):</span> golpe de engenharia social via e-mail,
+                            mensagem ou site falso imitando uma instituição legitima para roubar senhas/dados - Smishing
+                            (via SMS), Vishing (via ligação de voz) e Spear Phishing (direcionado a um alvo específico)
+                        </li>
+                        <li><span class="marcatexto">Pharming:</span> envenena o servidor DNS (ou arquivo hosts) - mesmo
+                            que o usuário digite o endereço correto do banco no navegador, ele é redirecionado
+                            invisivelmente para um site falso</li>
+                        <li><span class="marcatexto">DoS x DDos (negação de serviço):</span> sobrecarga de requisições
+                            para derrubar um servidor e afetar a disponibilidade - no DoS, o ataque parte d euma única
+                            máquina; no DDoS (distribuído), parte de milhares de máquinas zumbis (Botnet)</li>
+                        <li><span class="marcatexto">Sniffing (farejador):</span> interceptação de tráfego de dados na
+                            rede para capturar informações que trafegam sem criptografia</li>
+                        <li><span class="marcatexto">Spoofing:</span> falsificação de identidade técnica (ex.:
+                            falsificar o endereço IP ou o remetente deu um e-mail para se passar por outro)</li>
+                        <li><span class="marcatexto">Força Bruta (Brutal Force):</span> tentativa exaustiva de descobrir
+                            senhas testando todas as combinações possíveis</li>
+                    </ul>
+                    <p><strong>Criptografia, Hash e Assinatura Digital</strong></p>
+                    <ul class="estudos-lista">
+                        <li><span class="marcatexto">Criptografia Simétrica x Assimétrica:</span>
+                            <ul class="estudos-lista">
+                                <li>Simétrica (Chave Única / Secreta): usa a mesma chave para criptografar e
+                                    descriptografar - é mais rápida e usada para grandes volumes de dados - exemplos:
+                                    AES, DES, 3DES, IDEA, RC4 - ponto fraco: dificuldade de compartilhar a chave com
+                                    segurança</li>
+                                <li>Assimétrica (Chave Pública e Privada): usa um par de chaves matematicamente ligadas
+                                    - o que uma criptografia, só outra descriptografa; é mais lenta - exemplos: RSA,
+                                    ECC, Diffie-Hellman, EIGamal</li>
+                            </ul>
+                        </li>
+                        <li><span class="marcatexto">Qual chave usar:</span></li>
+                    </ul>
+                    <table class="tabela">
+                        <tr class="tabelahead">
+                            <th class="linhahead">Objetivo</th>
+                            <th class="linhahead">Qual chave CRIPTOGRAFA (Remetente)</th>
+                            <th class="linhahead">Qual chave DESCRIPTOGRAFA (Destinatário)</th>
+                            <th class="linhahead">Princípios Garantidos</th>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Sigilo (Confidencialidade)</td>
+                            <td class="linhadados">Chave PÚBLICA do destinatário</td>
+                            <td class="linhadados">Chave PRIVADA do destinatário</td>
+                            <td class="linhadados">Confidencialidade</td>
+                        </tr>
+                        <tr class="tabeladados">
+                            <td class="linhadados">Assinatura Digital</td>
+                            <td class="linhadados">Chave PRIVADA do remetente (sobre o Hash da mensagem)</td>
+                            <td class="linhadados">Chave PÚBLICA do remetente</td>
+                            <td class="linhadados">Autenticidade, Integridade e Não Repúdio (não garante
+                                Confidencialidade)</td>
+                        </tr>
+                    </table>
+                    <ul class="estudos-lista">
+                        <li><span class="marcatexto">Função Hash (Resumo Criptográfico):</span> transforma qualquer
+                            arquivo em um código único de tamanho fixo - é unidirecional (não dá para voltar do hash
+                            para o arquivo original) - garante Integridade - exemplos: MD5, SHA-1, SHA-256</li>
+                        <li><span class="marcatexto">Certificado Digital (ICP-Brasil):</span> é a "identidade
+                            eletrônica" emitida por uma Autoridade Certificadora (AC) - ele vincula uma chave pública ao
+                            nome de uma pessoa/empresa - atenção: o certificado digital contém a chave pública, nunca a
+                            privada)</li>
+                    </ul>
+                    <p><strong>Mecanismos de Proteção</strong></p>
+                    <ul class="estudos-lista">
+                        <li><span class="marcatexto">Firewall:</span> filtra o tráfego de rede (entrada e saída) com
+                            base nas regras (portas, IPs, protocolos) - pegadinha: firewall NÃO é antivírus e não remove
+                            vírus já instalados no disco</li>
+                        <li><span class="marcatexto">IDS x IPS:</span> O IDS apenas detecta e alerta sobre invasões
+                            (passivo); o IPS detecta e bloqueia/previne automaticamente (ativo)</li>
+                        <li><span class="marcatexto">Backup (cópias de segurança):</span>
+                            <ul class="estudos-lista">
+                                <li><span style="font-weight: 700;">Completo (normal):</span> copia tudo e limpa o
+                                    atributo de arquivamento</li>
+                                <li><span style="font-weight: 700;">Incremental:</span> copia apenas o que mudou desde o
+                                    último backup (seja completo ou incremental) e limpa o atributo - mais rápido para
+                                    fazer, mais lento para restaurar</li>
+                                <li><span style="font-weight: 700;">Diferencial:</span> copia tudo o que mudou desde o
+                                    último backup completo e não limpa o atributo</li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
             </section>
         </main>
