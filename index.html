@@ -1033,8 +1033,7 @@
                             <li style="margin-left: 0.6rem;"> Padrão persistente</li>
                             <li style="margin-left: 0.6rem;">Provoca sofrimento/prejuizo</li>
                         </ol>
-                        </li>
-                    </ul>
+                    </li>
                     </ul>
                     <ul class="estudos-lista">
                         <li style="margin-top: 0.6rem;"><strong>3 fatores para chegar no diagnóstico:</strong>
@@ -1497,7 +1496,7 @@
                         <li>Experiências traumáticas na realidade adulta</li>
                     </ul>
                     <p style="margin-top: 0.6rem;"><i>Valorização jurídica das personalidades psicóticas:</i> entende-se
-                        que pode passar por gradações da personalidade normal até a psicótica</em></p>
+                        que pode passar por gradações da personalidade normal até a psicótica</p>
                 </div>
                 <div class="content-block">
                     <p style="margin-top: 0.6rem; color: var(--cor-acento)"><strong>Personalidade histérica:</strong>
@@ -2340,10 +2339,10 @@
                     <p style="margin-top: 0.6rem;"><strong>Gênese epistemológica da criminologia e o lugar da
                             vítima:</strong></p>
                     <p style="margin-top: 0.6rem;">Ligação com o <strong><span
-                                style="color: var(--cor-acento);">positivismo:</strong></span> a criminologia nasceu
+                                style="color: var(--cor-acento);">positivismo:</span></strong> a criminologia nasceu
                         fortemente ligada ao pensamento positivista, num contexto de constituição do Estado Moderno e de
                         instituições de controle social</p>
-                    <p style="margin-top: 0.6re,;"><strong>Reivindicação do status científico:</strong></p>
+                    <p style="margin-top: 0.6rem;"><strong>Reivindicação do status científico:</strong></p>
                     <ul class="estudos-lista">
                         <li>Oscilação histórica do protagonismo da vítima: foi progressivamente relegada a um papel
                             secundário e resgatada como elemento central apenas a partir da década de 80</li>
@@ -2396,13 +2395,13 @@
                     <p style="margin-top: 0.6rem;"><strong>Função Transdisciplinar da Lei: Entre o Social e o
                             Psíquico</strong></p>
                     <ul class="estudos-lista">
-                        <li><text style="color: var(--cor-acento);"><strong>Perspectiva sociológica e psicanalítica
-                                    (Freud):</text></strong> a lei não é apenas um instrumento de organização social,
+                        <li><span style="color: var(--cor-acento);"><strong>Perspectiva sociológica e psicanalítica
+                                    (Freud):</strong></span> a lei não é apenas um instrumento de organização social,
                             mas também uma instância estruturante do psiquismo. Ela atua como mecanismo de limitação dos
                             instintos e de contenção do ego, sendo a "castração" imposta pela lei um fator preponderante
                             no processo de subjetivação do sujeito (Pugsley, 2018)</li>
-                        <li><text style="color: var(--cor-acento);"><strong>Paralelo
-                                    histórico-religioso:</strong></text><text> a função normativa antecede o Estado
+                        <li><span style="color: var(--cor-acento);"><strong>Paralelo
+                                    histórico-religioso:</strong></span> a função normativa antecede o Estado
                                 laico, como exemplificado pelos mandamentos mosaicos, que já propunham, por via divina,
                                 um código de limitação das ações sociais</text></li>
                     </ul>
@@ -2591,7 +2590,7 @@
                         <li>Alvos preferenciais: Reichenheim et al. (2011) apontam que grupos sociais minoritários -
                             especialmente negros, mulheres e pobres - são os principais alvos da vitimização e figuram
                             como vítimas majoritárias de homicídios no país</li>
-                        <li><span style="color: var(--cor-acento);"><strong>Retroalimentação estrutural:</span></strong>
+                        <li><span style="color: var(--cor-acento);"><strong>Retroalimentação estrutural:</strong></span>
                             esse padrão de violência é sustentado e retroalimentado pelo modelo de estruturação social
                             brasileiro, pautado por relações e discursos de poder que evidenciam assimetrias e reforçam
                             exclusões</li>
@@ -18902,9 +18901,6 @@
                 modal.style.display = 'none';
             }
         }
-        const somConclusao = new Audio('audio-conclusao'); // substitua pelo nome do seu arquivo
-        somConclusao.preload = 'auto';
-        somConclusao.load(); // Força o navegador a deixar o som pronto para tocar
         // --- FUNÇÃO ABRIR TEMA CORRIGIDA (SEM Pulos ou Recargas) ---
         let temaAtivo = 'principal';
 
@@ -19081,7 +19077,9 @@
 
             // Função para destacar o texto e capturar o primeiro elemento exato
             function aplicarHighlight(element, termo) {
-                let regex = new RegExp(`(${termo})`, 'gi');
+                // O termo é texto literal; escapar regex evita SyntaxError e falsos padrões.
+                const termoEscapado = termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                let regex = new RegExp(`(${termoEscapado})`, 'gi');
                 let walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
                 let nosParaModificar = [];
 
@@ -19279,8 +19277,23 @@
         let semanaVisualizada = obterSegundaFeira(dataHojeReal);
         let chaveSemanaVisualizada = formatarDataChave(semanaVisualizada);
 
-        let bancoSemanas = {};
+        function lerJSONLocal(chave, fallback = {}) {
+            try {
+                const valor = localStorage.getItem(chave);
+                if (!valor) return fallback;
+                const parsed = JSON.parse(valor);
+                return parsed && typeof parsed === 'object' ? parsed : fallback;
+            } catch (erro) {
+                console.warn(`Dados locais inválidos em ${chave}; usando padrão seguro.`, erro);
+                return fallback;
+            }
+        }
+
+        let bancoSemanas = lerJSONLocal('planotes_banco_semanas');
         let dadosCarregadosDaNuvem = false;
+        let tarefasPendentesDeSincronizacao = false;
+        let aguaPendenteDeSincronizacao = false;
+        let diaPendenteDeSincronizacao = false;
 
         // Abreviações ajustadas para leitura limpa
         const dias = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
@@ -19295,8 +19308,8 @@
         let diaAtivoLateral = diaHojeLabel;
 
         // --- NOVO BANCO DE DADOS DE ÁGUA E DIA CONCLUÍDO ---
-        let bancoAgua = JSON.parse(localStorage.getItem('bancoAguaHistorico')) || {};
-        let bancoDiaConcluido = JSON.parse(localStorage.getItem('bancoDiaConcluidoHistorico')) || {};
+        let bancoAgua = lerJSONLocal('bancoAguaHistorico');
+        let bancoDiaConcluido = lerJSONLocal('bancoDiaConcluidoHistorico');
 
         // Descobre a data exata em formato YYYY-MM-DD da aba que está clicada
         function obterDataAtiva() {
@@ -19391,7 +19404,10 @@
             localStorage.setItem('bancoAguaHistorico', JSON.stringify(bancoAgua));
             renderizarAgua();
 
-            if (!window.db || !dadosCarregadosDaNuvem) return;
+            if (!window.db || !dadosCarregadosDaNuvem) {
+                aguaPendenteDeSincronizacao = true;
+                return;
+            }
             try {
                 await window.setDoc(window.doc(window.db, "meu_sistema", "agua_historico"), {
                     registros: bancoAgua
@@ -19496,7 +19512,10 @@
             localStorage.setItem('bancoDiaConcluidoHistorico', JSON.stringify(bancoDiaConcluido));
             renderizarDiaConcluido();
 
-            if (!window.db || !dadosCarregadosDaNuvem) return;
+            if (!window.db || !dadosCarregadosDaNuvem) {
+                diaPendenteDeSincronizacao = true;
+                return;
+            }
             try {
                 await window.setDoc(window.doc(window.db, "meu_sistema", "dia_concluido_historico"), {
                     registros: bancoDiaConcluido
@@ -19507,7 +19526,7 @@
         }
 
         function migrarDadosAntigos() {
-            let agendaAntiga = JSON.parse(localStorage.getItem('minhaAgendaMinimalista'));
+            let agendaAntiga = lerJSONLocal('minhaAgendaMinimalista', null);
             if (agendaAntiga && !bancoSemanas[chaveSemanaReal]) {
                 bancoSemanas[chaveSemanaReal] = agendaAntiga;
                 localStorage.removeItem('minhaAgendaMinimalista');
@@ -19522,8 +19541,12 @@
         }
 
         async function salvarBancoSemanas() {
+            localStorage.setItem('planotes_banco_semanas', JSON.stringify(bancoSemanas));
             atualizarPlacarSkos();
-            if (!window.db || !dadosCarregadosDaNuvem) return;
+            if (!window.db || !dadosCarregadosDaNuvem) {
+                tarefasPendentesDeSincronizacao = true;
+                return;
+            }
             try {
                 await window.setDoc(window.doc(window.db, "meu_sistema", "tarefas"), {
                     semanas: bancoSemanas
@@ -19635,6 +19658,26 @@
             }
         }
 
+        function criarElementoTarefa(tarefa, dia, index) {
+            const li = document.createElement('li');
+            if (tarefa.concluida) li.classList.add('concluida');
+
+            const span = document.createElement('span');
+            span.addEventListener('click', () => alternarConclusao(dia, index));
+            const texto = document.createTextNode(String(tarefa.texto ?? ''));
+            span.appendChild(texto);
+
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.title = 'Excluir';
+            botao.setAttribute('aria-label', 'Excluir tarefa');
+            botao.textContent = '✕';
+            botao.addEventListener('click', () => removerTarefa(dia, index));
+
+            li.append(span, botao);
+            return li;
+        }
+
         function renderizarTarefasLateral() {
             const lista = document.getElementById('listaTarefas');
             let dadosAgendaAtual = pegarDadosDaSemanaAtiva();
@@ -19649,14 +19692,12 @@
                     tarefasDia.forEach((tarefa, index) => {
                         if (tarefa.concluida) {
                             totalConcluidas++;
-                            const li = document.createElement('li');
-                            li.classList.add('concluida');
-                            li.innerHTML = `
-                                <span onclick="alternarConclusao('${dia}', ${index})">
-                                    <strong class="tag-dia">${dia}</strong> ${tarefa.texto}
-                                </span>
-                                <button onclick="removerTarefa('${dia}', ${index})" title="Excluir">✕</button>
-                            `;
+                            const li = criarElementoTarefa(tarefa, dia, index);
+                            const span = li.querySelector('span');
+                            const tag = document.createElement('strong');
+                            tag.className = 'tag-dia';
+                            tag.textContent = dia;
+                            span.prepend(tag, document.createTextNode(' '));
                             lista.appendChild(li);
                         }
                     });
@@ -19675,13 +19716,7 @@
             }
 
             tarefasDia.forEach((tarefa, index) => {
-                const li = document.createElement('li');
-                if (tarefa.concluida) li.classList.add('concluida');
-                li.innerHTML = `
-                    <span onclick="alternarConclusao('${diaAtivoLateral}', ${index})">${tarefa.texto}</span>
-                    <button onclick="removerTarefa('${diaAtivoLateral}', ${index})" title="Excluir">✕</button>
-                `;
-                lista.appendChild(li);
+                lista.appendChild(criarElementoTarefa(tarefa, diaAtivoLateral, index));
             });
         }
 
@@ -19744,13 +19779,7 @@
                     listaUl.innerHTML = `<li style="background:transparent; border:none; color:#666666; font-style:italic; font-size:0.75rem; justify-content:center;">sem tarefas</li>`;
                 } else {
                     tarefasDia.forEach((tarefa, index) => {
-                        const li = document.createElement('li');
-                        if (tarefa.concluida) li.classList.add('concluida');
-                        li.innerHTML = `
-                            <span onclick="alternarConclusao('${dia}', ${index})">${tarefa.texto}</span>
-                            <button onclick="removerTarefa('${dia}', ${index})" title="Excluir">✕</button>
-                        `;
-                        listaUl.appendChild(li);
+                        listaUl.appendChild(criarElementoTarefa(tarefa, dia, index));
                     });
                 }
             });
@@ -19824,26 +19853,38 @@
             try {
                 // 1. Busca as Tarefas da Nuvem
                 const docTarefas = await window.getDoc(window.doc(window.db, "meu_sistema", "tarefas"));
-                if (docTarefas.exists()) {
+                if (docTarefas.exists() && !tarefasPendentesDeSincronizacao) {
                     bancoSemanas = docTarefas.data().semanas || {};
+                    localStorage.setItem('planotes_banco_semanas', JSON.stringify(bancoSemanas));
                 }
 
                 // 2. Busca o Histórico de Água da Nuvem
                 const docAgua = await window.getDoc(window.doc(window.db, "meu_sistema", "agua_historico"));
-                if (docAgua.exists()) {
+                if (docAgua.exists() && !aguaPendenteDeSincronizacao) {
                     bancoAgua = docAgua.data().registros || {};
                     localStorage.setItem('bancoAguaHistorico', JSON.stringify(bancoAgua));
                 }
 
                 /// 3. Busca o Histórico de "Dia Concluído" da Nuvem
                 const docDia = await window.getDoc(window.doc(window.db, "meu_sistema", "dia_concluido_historico"));
-                if (docDia.exists()) {
+                if (docDia.exists() && !diaPendenteDeSincronizacao) {
                     bancoDiaConcluido = docDia.data().registros || {};
                     localStorage.setItem('bancoDiaConcluidoHistorico', JSON.stringify(bancoDiaConcluido));
                 }
 
                 dadosCarregadosDaNuvem = true;
                 inicializarSistema();
+
+                // Sincroniza qualquer edição feita durante o bootstrap sem sobrescrevê-la.
+                if (tarefasPendentesDeSincronizacao) await salvarBancoSemanas();
+                if (aguaPendenteDeSincronizacao) {
+                    await window.setDoc(window.doc(window.db, "meu_sistema", "agua_historico"), { registros: bancoAgua }, { merge: true });
+                    aguaPendenteDeSincronizacao = false;
+                }
+                if (diaPendenteDeSincronizacao) {
+                    await window.setDoc(window.doc(window.db, "meu_sistema", "dia_concluido_historico"), { registros: bancoDiaConcluido }, { merge: true });
+                    diaPendenteDeSincronizacao = false;
+                }
             } catch (e) {
                 console.error("Erro ao buscar dados do Firebase:", e);
                 inicializarSistema();
@@ -20108,7 +20149,7 @@
 
         async function inicializarChecksCronograma() {
             // Tenta puxar do localStorage primeiro para desenhar rápido na tela
-            checksCronogramaSalvos = JSON.parse(localStorage.getItem('planotes_cronograma_checks')) || {};
+            checksCronogramaSalvos = lerJSONLocal('planotes_cronograma_checks');
 
             // Agora, vamos buscar a versão mais atualizada diretamente da Nuvem (Firebase)
             if (window.db && window.getDoc && window.doc) {
@@ -20129,57 +20170,51 @@
             let contadorBlocos = 0;
 
             celulas.forEach(td => {
-                // Previne de adicionar as caixinhas duas vezes caso a função rode novamente
-                if (td.classList.contains('td-clicavel')) return;
-
                 if (td.querySelector('.bloco-title') || td.classList.contains('sabado')) {
-
                     const idBloco = 'cronograma-bloco-' + contadorBlocos;
                     contadorBlocos++;
 
-                    td.classList.add('td-clicavel');
-                    const checkDiv = document.createElement('div');
-                    checkDiv.className = 'check-cronograma';
-                    checkDiv.innerHTML = '✓';
-                    td.insertBefore(checkDiv, td.firstChild);
+                    // Injeta o controle uma única vez, mas reaplica o estado sempre.
+                    if (!td.classList.contains('td-clicavel')) {
+                        td.classList.add('td-clicavel');
+                        const checkDiv = document.createElement('div');
+                        checkDiv.className = 'check-cronograma';
+                        checkDiv.textContent = '✓';
+                        td.insertBefore(checkDiv, td.firstChild);
 
-                    // Pinta o bloco de verde se ele já estava salvo como concluído
-                    if (checksCronogramaSalvos[idBloco]) {
-                        td.classList.add('bloco-concluido');
+                        td.onclick = async function () {
+                            const estaConcluido = td.classList.contains('bloco-concluido');
+
+                            if (estaConcluido) {
+                                td.classList.remove('bloco-concluido');
+                                checksCronogramaSalvos[idBloco] = false;
+                            } else {
+                                td.classList.add('bloco-concluido');
+                                checksCronogramaSalvos[idBloco] = true;
+
+                                const audio = document.getElementById('audio-conclusao');
+                                if (audio) {
+                                    audio.currentTime = 0;
+                                    audio.play().catch(e => console.log("Áudio bloqueado:", e));
+                                }
+                            }
+
+                            localStorage.setItem('planotes_cronograma_checks', JSON.stringify(checksCronogramaSalvos));
+
+                            if (window.db && window.setDoc && window.doc) {
+                                try {
+                                    await window.setDoc(window.doc(window.db, "meu_sistema", "cronograma_checks"), {
+                                        registros: checksCronogramaSalvos
+                                    }, { merge: true });
+                                } catch (e) {
+                                    console.error("Erro ao salvar o check do cronograma na nuvem:", e);
+                                }
+                            }
+                        };
                     }
 
-                    // Evento de clique
-                    td.onclick = async function () {
-                        const estaConcluido = td.classList.contains('bloco-concluido');
-
-                        if (estaConcluido) {
-                            td.classList.remove('bloco-concluido');
-                            checksCronogramaSalvos[idBloco] = false;
-                        } else {
-                            td.classList.add('bloco-concluido');
-                            checksCronogramaSalvos[idBloco] = true;
-
-                            const audio = document.getElementById('audio-conclusao');
-                            if (audio) {
-                                audio.currentTime = 0;
-                                audio.play().catch(e => console.log("Áudio bloqueado:", e));
-                            }
-                        }
-
-                        // 1. Salva na memória do celular/pc para ser instantâneo
-                        localStorage.setItem('planotes_cronograma_checks', JSON.stringify(checksCronogramaSalvos));
-
-                        // 2. Salva o novo progresso na nuvem (Firebase) em tempo real
-                        if (window.db && window.setDoc && window.doc) {
-                            try {
-                                await window.setDoc(window.doc(window.db, "meu_sistema", "cronograma_checks"), {
-                                    registros: checksCronogramaSalvos
-                                }, { merge: true });
-                            } catch (e) {
-                                console.error("Erro ao salvar o check do cronograma na nuvem:", e);
-                            }
-                        }
-                    };
+                    // Pinta o bloco de verde se ele já estava salvo como concluído
+                    td.classList.toggle('bloco-concluido', Boolean(checksCronogramaSalvos[idBloco]));
                 }
             });
         }
