@@ -681,9 +681,9 @@
         border-radius: 8px;
         padding: 1rem;
         margin-top: 1.8rem;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .water-header {
@@ -691,9 +691,9 @@
         justify-content: space-between;
         align-items: center;
         margin-bottom: 0.8rem;
-        flex-wrap: wrap !important;
-        gap: 0.5rem !important;
-        width: 100% !important;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
     }
 
     .water-title {
@@ -703,21 +703,21 @@
         display: flex;
         align-items: center;
         gap: 0.4rem;
-        white-space: nowrap !important;
+        white-space: nowrap;
     }
 
     .water-info {
         font-size: 0.75rem;
         color: var(--cor-acento);
         font-weight: 600;
-        white-space: nowrap !important;
+        white-space: nowrap;
     }
 
     .water-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
         gap: 0.4rem;
-        width: 100% !important;
+        width: 100%;
     }
 
     .water-box {
@@ -752,7 +752,7 @@
         border-radius: 2px;
         margin-top: 0.8rem;
         overflow: hidden;
-        width: 100% !important;
+        width: 100%;
     }
 
     .water-progress-fill {
@@ -780,52 +780,52 @@
     /* Cabeçalho flexível com quebra automática de linha */
     .agenda-header,
     .agenda-header-top {
-        display: flex !important;
-        flex-wrap: wrap !important;
+        display: flex;
+        flex-wrap: wrap;
         /* Permite que os itenschem para a linha de baixo se faltar espaço */
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 0.8rem !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     /* Agrupamento do título e dos selos (100 skos, 1) */
     .agenda-header-left,
     .agenda-title-group {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        gap: 0.5rem !important;
-        flex: 1 1 200px !important;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        flex: 1 1 200px;
         /* Ocupa o espaço disponível, mas com base mínima */
     }
 
     /* Estilo do Título Principal do Quadro */
     .agenda-header h2 {
-        font-size: 1.2rem !important;
-        font-weight: 600 !important;
-        color: var(--cor-texto) !important;
-        margin: 0 !important;
-        white-space: nowrap !important;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--cor-texto);
+        margin: 0;
+        white-space: nowrap;
     }
 
     /* NAVEGADOR DE SEMANAS */
     /* O seletor de semana atual agora se adapta e nunca estoura */
     .semana-nav {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: center !important;
-        background: var(--cor-fundo) !important;
-        border: 1px solid var(--cor-borda) !important;
-        border-radius: 6px !important;
-        padding: 0.4rem 0.6rem !important;
-        box-sizing: border-box !important;
-        max-width: 100% !important;
-        flex: 0 1 auto !important;
-        margin-top: 0.2rem !important;
-        gap: 0.75rem !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        background: var(--cor-fundo);
+        border: 1px solid var(--cor-borda);
+        border-radius: 6px;
+        padding: 0.4rem 0.6rem;
+        box-sizing: border-box;
+        max-width: 100%;
+        flex: 0 1 auto;
+        margin-top: 0.2rem;
+        gap: 0.75rem;
         /* Cria o espaço automaticamente entre os dois itens */
 
 
@@ -925,11 +925,11 @@
 
     .lista-tarefas {
         list-style: none;
-        min-height: 0 !important;
-        height: auto !important;
+        min-height: 0;
+        height: auto;
         margin-bottom: 0.5rem;
         margin-top: -0.5rem;
-        padding: 0 !important;
+        padding: 0;
     }
 
     .lista-tarefas li {
@@ -1117,7 +1117,7 @@
         /* Força o alinhamento em bloco horizontal */
         align-items: center;
         justify-content: center;
-        white-space: nowrap !important;
+        white-space: nowrap;
         /* O SEGREDO: impede absolutamente que as letras separem ou quebrem linha */
         flex-shrink: 0;
         /* Impede que o texto longo da tarefa esmague a caixinha do dia */
@@ -1127,12 +1127,12 @@
 
     /* --- CORREÇÃO DEFINITIVA DO CABEÇALHO DO QUADRO --- */
     .agenda-header {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.8rem !important;
-        margin-bottom: 1.5rem !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+        width: 100%;
+        box-sizing: border-box;
     }
 
 
@@ -1348,77 +1348,77 @@
     /* Essa regra empurra automaticamente TODOS os botões para a direita */
     .header-tema-flex h2 {
         margin-right: auto;
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
     }
 
     /* --- CORREÇÃO DEFINITIVA PARA TABELAS NO CELULAR (SEM VAZAMENTO) --- */
     .table-responsive-wrapper {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
         /* Ativa o deslize suave e nativo no iPhone */
-        margin: 1.2rem 0 !important;
-        border-radius: 8px !important;
-        border: 1px solid var(--cor-borda) !important;
-        background: var(--cor-card) !important;
-        box-shadow: var(--sombra-suave) !important;
+        margin: 1.2rem 0;
+        border-radius: 8px;
+        border: 1px solid var(--cor-borda);
+        background: var(--cor-card);
+        box-shadow: var(--sombra-suave);
     }
 
     .table-responsive-wrapper table {
-        width: 100% !important;
-        min-width: 500px !important;
+        width: 100%;
+        min-width: 500px;
         /* Garante largura mínima para as colunas não ficarem esmagadas */
-        border-collapse: collapse !important;
-        margin: 0 !important;
-        font-size: 0.9rem !important;
+        border-collapse: collapse;
+        margin: 0;
+        font-size: 0.9rem;
     }
 
     .table-responsive-wrapper th,
     .table-responsive-wrapper td {
-        padding: 0.75rem 0.85rem !important;
-        text-align: left !important;
-        border: 1px solid var(--cor-borda) !important;
-        line-height: 1.4 !important;
-        word-wrap: break-word !important;
+        padding: 0.75rem 0.85rem;
+        text-align: left;
+        border: 1px solid var(--cor-borda);
+        line-height: 1.4;
+        word-wrap: break-word;
     }
 
     /* Padroniza automaticamente o visual de todas as tabelas com o seu tema dark/amarelo */
     .table-responsive-wrapper th {
-        background-color: var(--cor-primaria) !important;
-        color: var(--cor-acento) !important;
-        font-weight: 600 !important;
-        white-space: nowrap !important;
+        background-color: var(--cor-primaria);
+        color: var(--cor-acento);
+        font-weight: 600;
+        white-space: nowrap;
         /* Evita que os títulos dos cabeçalhos quebrem feio */
     }
 
     .table-responsive-wrapper tr {
-        background-color: var(--cor-fundo) !important;
+        background-color: var(--cor-fundo);
         transition: background-color 0.2s;
     }
 
     .table-responsive-wrapper tr:hover {
-        background-color: rgba(121, 192, 255, 0.03) !important;
+        background-color: rgba(121, 192, 255, 0.03);
     }
 
     @media (max-width: 900px) {
 
         /* --- 1. CABEÇALHO COMPACTO E BEM DISTRIBUÍDO --- */
         header {
-            padding: 0.6rem 0.8rem !important;
+            padding: 0.6rem 0.8rem;
         }
 
         .header-content {
-            gap: 0.6rem !important;
-            justify-content: center !important;
+            gap: 0.6rem;
+            justify-content: center;
         }
 
         header h1 {
-            font-size: 1rem !important;
-            margin-bottom: 0.1rem !important;
-            width: 100% !important;
-            text-align: center !important;
-            justify-content: center !important;
+            font-size: 1rem;
+            margin-bottom: 0.1rem;
+            width: 100%;
+            text-align: center;
+            justify-content: center;
         }
 
         /* --- 2. CAIXA DOS BOTÕES PRINCIPAIS (ESTUDOS / PLANEJAMENTO) --- */
@@ -1427,16 +1427,16 @@
             gap: 0.2rem;
             background: var(--cor-fundo);
             padding: 0.25rem;
-            border-radius: 999px !important;
+            border-radius: 999px;
             /* Força o visual de pílula redonda */
             border: 1px solid rgba(122, 130, 142, 0.35);
-            margin-bottom: 0.5rem !important;
+            margin-bottom: 0.5rem;
             width: 100%;
             /* Garante que ocupe a tela toda */
         }
 
         .main-tab-btn {
-            flex: 1 !important;
+            flex: 1;
             /* O SEGREDO: Faz os 3 botões dividirem o espaço igualmente e preencherem tudo */
             display: flex;
             justify-content: center;
@@ -1444,13 +1444,13 @@
             align-items: center;
             background: none;
             border: none;
-            font-size: 0.75rem !important;
+            font-size: 0.75rem;
             /* Fonte ajustada para caber sem amassar */
-            padding: 0.4rem 0.1rem !important;
+            padding: 0.4rem 0.1rem;
             font-weight: 500;
             color: var(--cor-texto-mutado);
             cursor: pointer;
-            border-radius: 999px !important;
+            border-radius: 999px;
             /* Mantém a seleção com o canto bem redondo */
             transition: all 0.2s;
             white-space: nowrap;
@@ -1458,98 +1458,98 @@
 
         /* --- 3. LINHA DESLIZANTE DE MATÉRIAS (HARMONIZADA) --- */
         #nav-modulos {
-            width: 100% !important;
-            overflow-x: auto !important;
-            -webkit-overflow-scrolling: touch !important;
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.5rem !important;
-            margin-top: 1.2rem !important;
-            margin-bottom: 0.2rem !important;
-            scrollbar-width: none !important;
-            -ms-overflow-style: none !important;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.2rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
 
         #nav-modulos::-webkit-scrollbar,
         #nav-modulos ul::-webkit-scrollbar {
-            display: none !important;
-            width: 0px !important;
-            height: 0px !important;
-            background: transparent !important;
-            -webkit-appearance: none !important;
+            display: none;
+            width: 0px;
+            height: 0px;
+            background: transparent;
+            -webkit-appearance: none;
         }
 
         .quadro-header {
-            width: 100% !important;
-            box-sizing: border-box !important;
-            margin-bottom: 1rem !important;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 1rem;
         }
 
         #nav-modulos ul {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            gap: 1rem !important;
-            width: max-content !important;
-            margin: 0 !important;
-            padding: 0 0.5rem !important;
-            list-style: none !important;
-            align-items: center !important;
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 1rem;
+            width: max-content;
+            margin: 0;
+            padding: 0 0.5rem;
+            list-style: none;
+            align-items: center;
         }
 
         #nav-modulos a {
-            padding: 0.4rem 1rem !important;
-            font-size: 0.70rem !important;
-            color: #8b8b8b !important;
-            white-space: nowrap !important;
-            background-color: transparent !important;
-            border: 1px solid transparent !important;
-            border-radius: 20px !important;
-            transition: all 0.2s ease !important;
-            text-decoration: none !important;
+            padding: 0.4rem 1rem;
+            font-size: 0.70rem;
+            color: #8b8b8b;
+            white-space: nowrap;
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+            text-decoration: none;
         }
 
         #nav-modulos a:hover {
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            color: #ffffff !important;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
         }
 
         #nav-modulos a.sub-nav-active {
-            background-color: var(--cor-acento) !important;
-            color: #121212 !important;
-            border-color: var(--cor-acento) !important;
-            font-weight: 600 !important;
-            box-shadow: 0 2px 6px rgba(121, 192, 255, 0.2) !important;
+            background-color: var(--cor-acento);
+            color: #121212;
+            border-color: var(--cor-acento);
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(121, 192, 255, 0.2);
         }
 
         /* --- 4. MANTÉM SUA AGENDA LATERAL PARADA NO TOPO AO ROLAR --- */
         .container-estudos {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 1.5rem !important;
-            padding: 0 1rem !important;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 0 1rem;
         }
 
         .agenda-sidebar {
-            order: 1 !important;
-            width: 100% !important;
-            margin-top: 0 !important;
-            position: static !important;
-            top: auto !important;
-            padding: 1rem !important;
+            order: 1;
+            width: 100%;
+            margin-top: 0;
+            position: static;
+            top: auto;
+            padding: 1rem;
         }
 
         .estudos-area {
-            order: 2 !important;
-            width: 100% !important;
+            order: 2;
+            width: 100%;
         }
 
         /* 3. Grid dos dias: muda de 'grid' para 'flex' no celular para evitar sobras */
         .quadro-grid {
-            display: flex !important;
-            flex-direction: column !important;
-            width: 100% !important;
-            gap: 1.2rem !important;
-            margin: 0 !important;
-            padding: 0 !important;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 1.2rem;
+            margin: 0;
+            padding: 0;
         }
 
         /* --- 5. AJUSTE DE FONTES NO CELULAR (ANOTAÇÕES E RESUMO) --- */
@@ -1559,15 +1559,15 @@
         .tema-section p,
         .tema-section li,
         .content-block p {
-            font-size: 0.85rem !important;
+            font-size: 0.85rem;
             /* Se ainda achar grande, mude para 0.8rem */
-            line-height: 1.4 !important;
+            line-height: 1.4;
         }
 
         /* Títulos Maiores */
         #home-resumo h2,
         .tema-section h2 {
-            font-size: 1.1rem !important;
+            font-size: 1.1rem;
         }
 
         /* Subtítulos */
@@ -1576,81 +1576,81 @@
         .tema-section h4,
         .content-block h3,
         .content-block h4 {
-            font-size: 0.95rem !important;
+            font-size: 0.95rem;
         }
 
         /* --- CORREÇÕES DA ABA DE PLANEJAMENTO SEMANAL (MOBILE) --- */
 
         /* 1. Contêiner principal: centraliza e define o limite da tela */
         .container-quadro {
-            width: 100% !important;
-            max-width: 100vw !important;
-            padding: 0 1rem !important;
-            margin: 1rem auto 0 auto !important;
-            box-sizing: border-box !important;
-            overflow-x: hidden !important;
+            width: 100%;
+            max-width: 100vw;
+            padding: 0 1rem;
+            margin: 1rem auto 0 auto;
+            box-sizing: border-box;
+            overflow-x: hidden;
         }
 
         /* 4. Cartões dos dias (Segunda, Terça): forçados a ocupar 100% do espaço do grid */
         .coluna-dia {
-            width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-            margin: 0 !important;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 0;
         }
 
         /* Zera a margem superior da view inteira do quadro */
         body.modo-planejamento #view-quadro {
-            margin-top: 0 !important;
-            padding-top: 0.2rem !important;
+            margin-top: 0;
+            padding-top: 0.2rem;
             /* Apenas um respiro mínimo */
         }
 
         /* Sobrescreve a margem que definimos antes para colar o conteúdo no topo */
         .container-quadro {
-            margin-top: 0 !important;
+            margin-top: 0;
         }
 
         /* Caso haja algum cabeçalho ou título oculto gerando espaço, isso anula a margem dele */
         .agenda-header,
         .quadro-header-titulos {
-            margin-top: 0 !important;
-            padding-top: 0 !important;
+            margin-top: 0;
+            padding-top: 0;
         }
 
         /* 3. Evita que o campo de "nova tarefa" vaze lateralmente */
         .coluna-input {
-            width: 100% !important;
-            box-sizing: border-box !important;
-            display: flex !important;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
         }
 
         .coluna-input input {
-            width: auto !important;
-            min-width: 0 !important;
-            flex: 1 1 auto !important;
+            width: auto;
+            min-width: 0;
+            flex: 1 1 auto;
         }
 
         /* 4. CORREÇÃO PRINCIPAL: Faz o texto longo da tarefa quebrar de linha */
         .coluna-lista li {
-            width: 100% !important;
-            box-sizing: border-box !important;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .coluna-lista li span {
-            word-break: break-word !important;
+            word-break: break-word;
             /* Força a quebra de textos muito grandes */
-            white-space: normal !important;
-            line-height: 1.4 !important;
-            padding-right: 8px !important;
+            white-space: normal;
+            line-height: 1.4;
+            padding-right: 8px;
             /* Dá um respiro antes do botão X */
         }
 
         .semana-nav {
-            width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-            margin: 0 !important;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 0;
         }
 
     }
@@ -1663,19 +1663,19 @@
     #lista-tarefas,
     .todo-list,
     .lista-afazeres {
-        height: auto !important;
+        height: auto;
         /* Libera a altura fixa */
-        max-height: none !important;
+        max-height: none;
         /* Remove o limite/trava de crescimento */
-        overflow: visible !important;
+        overflow: visible;
         /* Remove qualquer barra de rolagem interna do quadro */
     }
 
     /* Dá um respiro e um visual mais limpo entre uma tarefa e outra no toque */
     .agenda-sidebar li,
     #lista-tarefas li {
-        padding: 0.6rem 0.4rem !important;
-        margin-bottom: 0.3rem !important;
+        padding: 0.6rem 0.4rem;
+        margin-bottom: 0.3rem;
     }
 
     /* --- 6. CORREÇÃO DEFINITIVA: QUEBRA DE LINHA PARA OS DIAS E CONCLUÍDAS --- */
@@ -1683,8 +1683,8 @@
     /* 1. Trava a largura máxima de TODOS os cards e blocos da agenda para 100% da tela */
     .agenda-sidebar,
     .agenda-sidebar * {
-        max-width: 100% !important;
-        box-sizing: border-box !important;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     /* 2. Força QUALQUER linha de botões (dias da semana/concluídas) a quebrar linha */
@@ -1692,66 +1692,66 @@
     .agenda-sidebar div[class*="semana"],
     .agenda-sidebar ul,
     .agenda-sidebar .card>div {
-        display: flex !important;
-        flex-wrap: wrap !important;
+        display: flex;
+        flex-wrap: wrap;
         /* O SEGREDO: Se não couber, joga para a linha de baixo! */
-        justify-content: center !important;
+        justify-content: center;
         /* Centraliza bem bonito na tela */
-        gap: 0.35rem !important;
-        width: 100% !important;
-        height: auto !important;
-        margin-bottom: 0.5rem !important;
+        gap: 0.35rem;
+        width: 100%;
+        height: auto;
+        margin-bottom: 0.5rem;
     }
 
     /* 3. Garante que os botões (Seg, Ter, ..., Concluídas) fiquem em tamanho compacto */
     .agenda-sidebar button,
     .agenda-sidebar a {
-        max-width: 100% !important;
-        white-space: nowrap !important;
-        flex: 0 0 auto !important;
-        font-size: 0.78rem !important;
-        padding: 0.4rem 0.6rem !important;
+        max-width: 100%;
+        white-space: nowrap;
+        flex: 0 0 auto;
+        font-size: 0.78rem;
+        padding: 0.4rem 0.6rem;
     }
 
     /* --- TELA EXCLUSIVA PARA PLANEJAMENTO SEMANAL NO MOBILE --- */
     body.modo-planejamento .container-estudos {
-        display: none !important;
+        display: none;
     }
 
     body.modo-planejamento #view-quadro {
-        display: block !important;
-        width: 100% !important;
-        margin-top: 1rem !important;
+        display: block;
+        width: 100%;
+        margin-top: 1rem;
     }
 
     /* --- REGRAS DEFINITIVAS DE EXIBIÇÃO DAS 3 ABAS SUPERIORES --- */
     body.modo-estudos .agenda-sidebar {
-        display: none !important;
+        display: none;
         /* Esconde a agenda na aba de estudos! */
     }
 
     body.modo-estudos .container-estudos {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
         /* Estica a anotação para ocupar a tela inteira */
     }
 
     body.modo-principal #nav-modulos,
     body.modo-planejamento #nav-modulos {
-        display: none !important;
+        display: none;
         /* Oculta a barra inferior de matérias quando não estiver na aba de estudos */
     }
 
     @media (max-width: 900px) {
         .main-tab-btn {
-            font-size: 0.78rem !important;
+            font-size: 0.78rem;
             /* Ajusta a fonte para os 3 botões superiores caberem perfeitamente no iPhone */
-            padding: 0.4rem 0.2rem !important;
+            padding: 0.4rem 0.2rem;
         }
 
         .agenda-sidebar {
-            position: static !important;
-            width: 100% !important;
-            padding: 1rem !important;
+            position: static;
+            width: 100%;
+            padding: 1rem;
         }
 
     }
@@ -1771,9 +1771,9 @@
         position: relative;
         overflow: hidden;
         user-select: none;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .day-completed-title {
@@ -1852,35 +1852,35 @@
     .coluna-lista li,
     .lista-tarefas li *,
     .coluna-lista li * {
-        font-weight: normal !important;
-        -webkit-font-smoothing: antialiased !important;
+        font-weight: normal;
+        -webkit-font-smoothing: antialiased;
     }
 
     /* --- EFEITO SATISFATÓRIO DE CONCLUSÃO (FUNDO AMARELADO SUAVE) --- */
     @keyframes brilhoConclusaoSuave {
         0% {
-            background-color: rgba(121, 192, 255, 0.35) !important;
+            background-color: rgba(121, 192, 255, 0.35);
             transform: scale(0.98);
         }
 
         50% {
-            background-color: rgba(121, 192, 255, 0.15) !important;
+            background-color: rgba(121, 192, 255, 0.15);
             transform: scale(1.01);
         }
 
         100% {
-            background-color: rgba(121, 192, 255, 0.07) !important;
-            border-color: rgba(121, 192, 255, 0.2) !important;
+            background-color: rgba(121, 192, 255, 0.07);
+            border-color: rgba(121, 192, 255, 0.2);
             transform: scale(1);
         }
     }
 
     .lista-tarefas li.concluida,
     .coluna-lista li.concluida {
-        background-color: rgba(121, 192, 255, 0.07) !important;
-        border: 1px solid rgba(121, 192, 255, 0.2) !important;
-        opacity: 0.9 !important;
-        animation: brilhoConclusaoSuave 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important;
+        background-color: rgba(121, 192, 255, 0.07);
+        border: 1px solid rgba(121, 192, 255, 0.2);
+        opacity: 0.9;
+        animation: brilhoConclusaoSuave 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
 
     .marcatexto {
@@ -1913,12 +1913,12 @@
         gap: 0.3rem;
         background: linear-gradient(135deg, #1d1a0d, #3a3218);
         /* Fundo escuro do HC */
-        border: 1px solid #ffeb7b !important;
-        padding: 0.1rem 0.2rem !important;
+        border: 1px solid #ffeb7b;
+        padding: 0.1rem 0.2rem;
         border-radius: 8px;
         font-size: 1rem;
         font-weight: 600;
-        color: #FFD700 !important;
+        color: #FFD700;
         box-shadow: 0 2px 8px rgba(121, 192, 255, 0.15);
         cursor: pointer;
         transition: all 0.2s ease;
@@ -1927,7 +1927,7 @@
 
     .contador-medalhas:hover {
         border-color: #FFD700;
-        box-shadow: 0 0 8px rgba(255, 215, 0, 0.3) !important;
+        box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
         transform: translateY(-2px);
     }
 
@@ -1954,102 +1954,102 @@
 
     /* --- CORREÇÃO BLINDADA: Trava total de largura --- */
     .agenda-header {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.5rem !important;
-        margin-bottom: 1rem !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
     }
 
     /* Linha superior contendo Título e Contadores */
     .agenda-header-top,
     .agenda-header>div:first-child {
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        gap: 0.3rem !important;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        gap: 0.3rem;
     }
 
     /* Título principal */
     .agenda-header h2 {
-        font-size: 1rem !important;
-        font-weight: 600 !important;
-        color: var(--cor-texto) !important;
-        margin: 0 !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--cor-texto);
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     /* Bloco dos contadores no canto direito */
     .agenda-header-top-actions,
     .agenda-header-top>div:last-child {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 0.25rem !important;
-        flex-shrink: 0 !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+        flex-shrink: 0;
     }
 
     /* Redução drástica para garantir encaixe nos badges */
     .placar-skos {
-        padding: 0.1rem 0.2rem !important;
-        font-size: 0.70rem !important;
-        border-radius: 6px !important;
-        white-space: nowrap !important;
-        margin: 0 !important;
+        padding: 0.1rem 0.2rem;
+        font-size: 0.70rem;
+        border-radius: 6px;
+        white-space: nowrap;
+        margin: 0;
         margin-bottom: 0.75rem;
         /* Aproximadamente 12px para um espaçamento sutil */
     }
 
 
     .contador-medalhas {
-        padding: 0.1rem 0.2em !important;
-        font-size: 0.70rem !important;
-        border-radius: 6px !important;
-        white-space: nowrap !important;
-        margin: 0 !important;
+        padding: 0.1rem 0.2em;
+        font-size: 0.70rem;
+        border-radius: 6px;
+        white-space: nowrap;
+        margin: 0;
         border-color: #FFD700;
     }
 
     /* BARRA DE SEMANA TRAVADA DENTRO DO CARD */
     .semana-nav {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        background: var(--cor-fundo) !important;
-        border: 1px solid var(--cor-borda) !important;
-        border-radius: 6px !important;
-        padding: 0.25rem 0.5rem !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        clear: both !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--cor-fundo);
+        border: 1px solid var(--cor-borda);
+        border-radius: 6px;
+        padding: 0.25rem 0.5rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        clear: both;
     }
 
     .semana-nav button {
-        background: none !important;
-        border: none !important;
-        color: var(--cor-texto-mutado) !important;
-        cursor: pointer !important;
-        font-size: 0.8rem !important;
-        padding: 0 0.2rem !important;
-        flex-shrink: 0 !important;
+        background: none;
+        border: none;
+        color: var(--cor-texto-mutado);
+        cursor: pointer;
+        font-size: 0.8rem;
+        padding: 0 0.2rem;
+        flex-shrink: 0;
     }
 
     .semana-nav span {
-        font-size: 0.75rem !important;
-        font-weight: 600 !important;
-        color: var(--cor-acento) !important;
-        white-space: nowrap !important;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--cor-acento);
+        white-space: nowrap;
     }
 
     /* --- ESTILOS DO MODAL DE CONQUISTAS (AJUSTADO) --- */
@@ -2063,7 +2063,7 @@
         background-color: rgba(9, 9, 11, 0.75);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        z-index: 99999 !important;
+        z-index: 99999;
         justify-content: center;
         align-items: center;
     }
@@ -2139,7 +2139,7 @@
     }
 
     .conquista-icone-grande {
-        font-size: 2.6rem !important;
+        font-size: 2.6rem;
         line-height: 1;
         filter: drop-shadow(0 0 16px rgba(250, 219, 95, 0.15));
     }
@@ -2174,45 +2174,45 @@
 
     /* --- AJUSTE DE ESPAÇAMENTO DA LINHA (CONCLUÍDAS E INPUT) --- */
     .agenda-sidebar hr {
-        margin-top: 18px !important;
+        margin-top: 18px;
         /* Espaço ACIMA da linha (afasta do texto "concluídas") */
-        margin-bottom: 35px !important;
+        margin-bottom: 35px;
         /* Espaço ABAIXO da linha (afasta do input "nova tarefa") */
-        border: none !important;
-        border-top: 1px solid var(--cor-borda) !important;
-        width: 100% !important;
+        border: none;
+        border-top: 1px solid var(--cor-borda);
+        width: 100%;
     }
 
     .input-tarefa-group {
-        margin-top: 18px !important;
+        margin-top: 18px;
     }
 
     /* --- DEIXAR MEDALHAS E SKOS COM O MESMO TAMANHO NA AGENDA LATERAL --- */
     .agenda-sidebar .placar-skos,
     .agenda-sidebar .contador-medalhas {
-        padding: 0.5rem 0.4rem !important;
-        font-size: 0.70rem !important;
-        border-radius: 20px !important;
+        padding: 0.5rem 0.4rem;
+        font-size: 0.70rem;
+        border-radius: 20px;
         /* Deixa ambos com o formato de pílula arredondada */
-        height: 25px !important;
-        width: auto !important;
+        height: 25px;
+        width: auto;
         /* Força a exata mesma altura para os dois */
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        box-sizing: border-box !important;
-        margin: 0.5px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        margin: 0.5px;
 
     }
 
     /* Garante que o ícone da medalha não empurre o layout do botão */
     .agenda-sidebar .contador-medalhas span {
-        margin-left: 4px !important;
+        margin-left: 4px;
     }
 
     /* --- EFEITO SANFONA PARA A ABA DE PSICANÁLISE --- */
     .ocultar-psicanalise {
-        display: none !important;
+        display: none;
     }
 
     #psicanalise h4 {
@@ -2258,8 +2258,8 @@
 
     /* --- EFEITO DE FOCO TEMPORÁRIO PARA O BOTÃO MAIS RECENTE --- */
     .marcatexto-ativo {
-        background-color: #ffeb3b !important;
-        color: #000 !important;
+        background-color: #ffeb3b;
+        color: #000;
         border-radius: 4px;
         padding-right: 10px;
         transition: background-color 0.8s ease-out, color 0.8s ease-out;
@@ -2267,9 +2267,9 @@
 
     /* --- TELA DE BLOQUEIO POR SENHA (BLUR) --- */
     body.bloqueado {
-        overflow: hidden !important;
+        overflow: hidden;
         /* Impede de rolar a página por trás do blur */
-        user-select: none !important;
+        user-select: none;
     }
 
     .bloqueio-overlay {
@@ -2284,7 +2284,7 @@
         /* Efeito de blur forte para esconder os textos */
         -webkit-backdrop-filter: blur(18px);
         /* Suporte para iPhone / Safari */
-        z-index: 999999 !important;
+        z-index: 999999;
         /* Fica acima do cabeçalho e de qualquer outro modal */
         display: flex;
         justify-content: center;
@@ -2420,7 +2420,7 @@
 
     .imagem-rolavel-wrapper img {
         display: block;
-        max-width: none !important;
+        max-width: none;
         /* Mágica: impede a imagem de encolher! */
         height: auto;
         /* Se a sua imagem original for pequena e você quiser forçar ela a ficar grande para ler melhor, 
@@ -2461,7 +2461,7 @@
         background-color: rgba(9, 9, 11, 0.85);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        z-index: 999999 !important;
+        z-index: 999999;
         justify-content: center;
         align-items: center;
     }
@@ -2573,12 +2573,12 @@
         position: relative;
         cursor: pointer;
         transition: all 0.3s ease;
-        padding-left: 38px !important;
+        padding-left: 38px;
         /* Cria um espaço no canto esquerdo para caber a caixinha */
     }
 
     .td-clicavel:hover {
-        background-color: rgba(121, 192, 255, 0.05) !important;
+        background-color: rgba(121, 192, 255, 0.05);
     }
 
     /* A caixinha de marcar */
@@ -2605,7 +2605,7 @@
     .td-clicavel.bloco-concluido {
         opacity: 0.4;
         /* Fica mais apagadinho para não chamar a atenção */
-        background-color: rgba(126, 231, 135, 0.05) !important;
+        background-color: rgba(126, 231, 135, 0.05);
     }
 
     /* Caixinha verde com o certinho */
@@ -2657,16 +2657,16 @@
     }
 
     .comentarios-ocultos {
-        display: none !important;
+        display: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
         *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            scroll-behavior: auto !important;
-            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms;
+            animation-iteration-count: 1;
+            scroll-behavior: auto;
+            transition-duration: 0.01ms;
         }
     }
