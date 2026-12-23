@@ -74,18 +74,22 @@
 <body>
     <!-- TELA DE BLOQUEIO COM SENHA -->
     <div id="tela-bloqueio" class="bloqueio-overlay">
-        <div class="bloqueio-modal">
+        <div class="bloqueio-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-bloqueio">
             <div class="bloqueio-icone">🔒</div>
-            <h2>planotes</h2>
+            <h2 id="titulo-bloqueio">planotes</h2>
             <p>digite sua senha para acessar as anotações</p>
 
             <div class="bloqueio-input-group">
-                <input type="password" id="input-senha-app" placeholder="••••••"
-                    onkeypress="if(event.key === 'Enter') verificarSenhaApp()">
-                <button onclick="verificarSenhaApp()">entrar</button>
+                <label class="sr-only" for="input-senha-app">senha do aplicativo</label>
+                <input type="password" id="input-senha-app" placeholder="••••••" autocomplete="current-password"
+                    onkeydown="if(event.key === 'Enter') verificarSenhaApp()">
+                <button type="button" onclick="verificarSenhaApp()">entrar</button>
             </div>
 
-            <span id="erro-senha-app" class="bloqueio-erro">senha incorreta. tente novamente.</span>
+            <button type="button" class="btn-mostrar-senha" id="btn-mostrar-senha"
+                onclick="alternarVisibilidadeSenha()" aria-pressed="false">mostrar senha</button>
+
+            <span id="erro-senha-app" class="bloqueio-erro" role="alert">senha incorreta. tente novamente.</span>
         </div>
     </div>
     <audio id="audio-conclusao" src="assets/tarefaconcluida.mp3" preload="auto"></audio>
@@ -124,11 +128,12 @@
         </script>
         <!-- MODAL DE CONQUISTAS (VERSÃO PRO) -->
         <div class="modal-conquistas-overlay" id="modal-conquistas">
-            <div class="modal-conquistas-conteudo">
+            <div class="modal-conquistas-conteudo" role="dialog" aria-modal="true" aria-labelledby="titulo-conquistas">
 
                 <div class="modal-conquistas-header">
-                    <h3>dias concluídos com sucesso</h3>
-                    <button class="modal-fechar-btn" onclick="fecharModalConquistas()">×</button>
+                    <h3 id="titulo-conquistas">dias concluídos com sucesso</h3>
+                    <button type="button" class="modal-fechar-btn" aria-label="fechar conquistas"
+                        onclick="fecharModalConquistas()">×</button>
                 </div>
 
                 <div class="conquista-card-principal">
@@ -389,11 +394,12 @@
 
     <!-- MODAL DO CRONOGRAMA DE CONCURSOS -->
     <div class="modal-overlay" id="modal-cronograma">
-        <div class="modal-conteudo-largo">
+        <div class="modal-conteudo-largo" role="dialog" aria-modal="true" aria-labelledby="titulo-cronograma">
             <div class="modal-header-flex">
-                <h3 style="color: var(--cor-texto); font-size: 1.2rem; margin: 0;">Cronograma de Estudos - 8 Semanas
+                <h3 id="titulo-cronograma" class="modal-title">Cronograma de Estudos - 8 Semanas
                 </h3>
-                <button class="modal-fechar-btn" onclick="fecharModalCronograma()">×</button>
+                <button type="button" class="modal-fechar-btn" aria-label="fechar cronograma"
+                    onclick="fecharModalCronograma()">×</button>
             </div>
 
             <div class="modal-body-scroll">

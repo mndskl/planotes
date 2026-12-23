@@ -679,7 +679,10 @@
             return dados[dia].some(t => t.concluida);
         }
 
+        let sistemaInicializado = false;
         function inicializarSistema() {
+            if (sistemaInicializado) return;
+            sistemaInicializado = true;
             migrarDadosAntigos();
             garantirSemanaExiste();
             atualizarLabelsDeNavegacao();
@@ -1061,6 +1064,17 @@ function verificarSenhaApp() {
 }
 window.verificarSenhaApp = verificarSenhaApp;
 
+function alternarVisibilidadeSenha() {
+    const input = document.getElementById('input-senha-app');
+    const botao = document.getElementById('btn-mostrar-senha');
+    if (!input || !botao) return;
+    const visivel = input.type === 'text';
+    input.type = visivel ? 'password' : 'text';
+    botao.textContent = visivel ? 'mostrar senha' : 'ocultar senha';
+    botao.setAttribute('aria-pressed', String(!visivel));
+}
+window.alternarVisibilidadeSenha = alternarVisibilidadeSenha;
+
 document.addEventListener('DOMContentLoaded', () => {
     const telaBloqueio = document.getElementById('tela-bloqueio');
     const inputSenha = document.getElementById('input-senha-app');
@@ -1132,14 +1146,31 @@ window.addEventListener('firebasePronto', inicializarChecksCronograma);
 // Conteúdos de matérias são carregados separadamente para reduzir o HTML inicial.
 async function carregarConteudosDasMaterias() {
     const placeholders = document.querySelectorAll('[data-materia]');
-    await Promise.all(Array.from(placeholders).map(async (placeholder) => {
+    const resultados = await Promise.allSettled(Array.from(placeholders).map(async (placeholder) => {
         const id = placeholder.dataset.materia;
         const resposta = await fetch(`content/${id}.html`);
         if (!resposta.ok) throw new Error(`Não foi possível carregar a matéria ${id}`);
         placeholder.outerHTML = await resposta.text();
     }));
+
+    const falhas = resultados.filter(resultado => resultado.status === 'rejected');
+    if (falhas.length > 0) {
+        console.error('Falha ao carregar matérias:', falhas.map(falha => falha.reason));
+        placeholders.forEach(placeholder => {
+            if (placeholder.isConnected) {
+                placeholder.innerHTML = '<p class="erro-carregamento">Não foi possível carregar esta matéria. Verifique se a pasta <code>content</code> está junto do index.html e abra o app por um servidor local.</p>';
+            }
+        });
+    }
+
     document.dispatchEvent(new Event('conteudoMateriasPronto'));
 }
+
+// Se os arquivos terminarem depois do primeiro temporizador, inicializa a tela
+// imediatamente, sem esconder as matérias recém-inseridas.
+document.addEventListener('conteudoMateriasPronto', () => {
+    if (document.readyState !== 'loading') inicializarSistema();
+});
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(err => console.warn('Service worker indisponível:', err)));
